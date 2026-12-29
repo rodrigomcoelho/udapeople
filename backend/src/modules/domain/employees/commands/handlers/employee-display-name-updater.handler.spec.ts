@@ -29,8 +29,8 @@ describe('Employee Display Name Updater', () => {
       await handler.handle(updateEmployee);
 
       // Assert
-      expect(employeeRepository.findById).toBeCalledWith(100);
-      expect(employeeRepository.save).toBeCalled();
+      expect(employeeRepository.findById).toHaveBeenCalledWith(100);
+      expect(employeeRepository.save).toHaveBeenCalled();
     });
   });
 });

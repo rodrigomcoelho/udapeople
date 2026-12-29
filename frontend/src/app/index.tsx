@@ -23,8 +23,8 @@ export class Root extends React.Component<Props, State> {
         <Switch>
           <Route exact path="/" render={() => <Redirect to="/employees" />} />
           <Route
-            render={(props: RouteComponentProps<void>) => {
-              return <App {...props} />;
+            render={(props: RouteComponentProps) => {
+              return <App {...(props as any)} />;
             }}
           />
         </Switch>

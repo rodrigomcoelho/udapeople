@@ -53,7 +53,7 @@ export abstract class BaseRepository<TId, TEntity extends IAggregateRoot<TId>> {
   }
 
   async findById(id: TId | any): Promise<TEntity> {
-    return this.repository.findOneOrFail(id);
+    return this.repository.findOneByOrFail({ id } as any);
   }
 
   where(where: DeepPartial<TEntity>): BaseRepository<TId, TEntity> {
@@ -80,8 +80,8 @@ export abstract class BaseRepository<TId, TEntity extends IAggregateRoot<TId>> {
     const where = this.createWhere();
     const relations = this.createRelations();
     return {
-      where,
-      relations,
+      where: where as any,
+      relations: Object.fromEntries(relations.map(r => [r, true])) as any,
     };
   }
 

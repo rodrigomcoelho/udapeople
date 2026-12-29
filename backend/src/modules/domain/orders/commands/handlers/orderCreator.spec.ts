@@ -36,8 +36,8 @@ describe('Order Creator', () => {
 
       await handler.handle(creatOrder);
 
-      expect(productRepository.findById).toBeCalled();
-      expect(orderRepository.save).toBeCalled();
+      expect(productRepository.findById).toHaveBeenCalled();
+      expect(orderRepository.save).toHaveBeenCalled();
     });
   });
 });

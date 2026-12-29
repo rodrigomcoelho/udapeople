@@ -1,7 +1,7 @@
 import { UpdateEmployeeAddress } from '../../update-employee-address.command';
 import { JoiCommandValidator } from '../../../../../common/commands/validation';
 
-import * as joi from '@hapi/joi';
+import joi from '@hapi/joi';
 
 export class CheckUpdateAddressPropertiesValue extends JoiCommandValidator<
   UpdateEmployeeAddress

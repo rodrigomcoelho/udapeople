@@ -48,7 +48,7 @@ export class SearchInput extends Component<
 
   onSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (this.state.typingTimeout) {
-      clearTimeout(this.state.typingTimeout as NodeJS.Timer);
+      clearTimeout(this.state.typingTimeout as any);
     }
     this.setState({
       searchText: event.target.value,
@@ -68,7 +68,7 @@ export class SearchInput extends Component<
     const { searchText, typingTimeout } = this.state;
 
     if (event.key === 'Enter' && searchText) {
-      if (typingTimeout) clearTimeout(typingTimeout as NodeJS.Timer);
+      if (typingTimeout) clearTimeout(typingTimeout as any);
 
       this.props.onSearchChange(searchText);
     }

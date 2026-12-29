@@ -1,6 +1,6 @@
 import { JoiCommandValidator } from '../../../../../common/commands/validation';
 import { CreateEmployee } from '../../create-employee.command';
-import * as joi from '@hapi/joi';
+import joi from '@hapi/joi';
 
 export class CheckPropertiesValue extends JoiCommandValidator<CreateEmployee> {
   getSchema(command: CreateEmployee) {

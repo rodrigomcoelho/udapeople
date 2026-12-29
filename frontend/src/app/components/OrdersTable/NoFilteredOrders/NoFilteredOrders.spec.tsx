@@ -18,7 +18,7 @@ describe('<NoFilteredOrders>', () => {
   describe('when reset button is clicked', () => {
     it('should called handleResetOrders with empty string', () => {
       wrapper.find(Button).simulate('click');
-      expect(mockHandleResetOrders).toBeCalledWith('');
+      expect(mockHandleResetOrders).toHaveBeenCalledWith('');
     });
   });
 });

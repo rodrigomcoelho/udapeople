@@ -1,4 +1,4 @@
-import * as joi from '@hapi/joi';
+import joi from '@hapi/joi';
 import { IValidationResult } from './IValidationResult';
 import { ICommandValidator } from './ICommandValidator';
 

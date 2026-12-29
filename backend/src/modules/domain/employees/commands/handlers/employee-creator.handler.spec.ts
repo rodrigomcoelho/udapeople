@@ -52,7 +52,7 @@ describe('Employee Creator', () => {
       await handler.handle(createEmployee);
 
       // Assert
-      expect(employeeRepository.save).toBeCalled();
+      expect(employeeRepository.save).toHaveBeenCalled();
     });
   });
 });

@@ -9,7 +9,7 @@ import {
   EmployeeUpdateAddressModel,
 } from '../models/EmployeeModel';
 import { EmployeesService, GetEmployeesResponse } from '../services/employees';
-import { push } from 'react-router-redux';
+import { push } from 'connected-react-router';
 import { showErrorNotification, showSuccessNotification } from 'app/utils';
 import text from '../../../../assets/translations';
 

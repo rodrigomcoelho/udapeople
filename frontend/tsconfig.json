@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
     "sourceMap": true,
-    "target": "es5",
+    "target": "es2017",
     "jsx": "react",
-    "module": "es2015",
-    "moduleResolution": "node",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "experimentalDecorators": true,
     "declaration": false,
     "removeComments": true,
@@ -12,12 +12,14 @@
     "noUnusedLocals": true,
     "strict": true,
     "outDir": "build",
-    "lib": ["es6", "es7", "dom"],
-    "baseUrl": "src",
+    "lib": ["es2017", "dom"],
+    "types": ["jest", "node", "webpack-env"],
+    "rootDir": "./src",
+    "skipLibCheck": true,
     "paths": {
-      "*": ["types/*"],
-      "app/*": ["./app/*"],
-      "assets/*": ["./assets/*"]
+      "*": ["./src/types/*"],
+      "app/*": ["./src/app/*"],
+      "assets/*": ["./src/assets/*"]
     },
     "allowSyntheticDefaultImports": true
   },

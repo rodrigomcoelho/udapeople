@@ -1,4 +1,4 @@
-import { RouterState } from 'react-router-redux';
+import { RouterState } from 'connected-react-router';
 import { EmployeeState } from 'app/containers/Employee/reducer/state';
 export interface RootState {
   router: RouterState;

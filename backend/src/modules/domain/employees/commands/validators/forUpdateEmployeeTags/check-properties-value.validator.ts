@@ -1,7 +1,7 @@
 import { UpdateEmployeeTags } from '../../update-employee-tags.command';
 import { JoiCommandValidator } from '../../../../../common/commands/validation';
 
-import * as joi from '@hapi/joi';
+import joi from '@hapi/joi';
 
 export class CheckUpdateTagsPropertiesValue extends JoiCommandValidator<
   UpdateEmployeeTags

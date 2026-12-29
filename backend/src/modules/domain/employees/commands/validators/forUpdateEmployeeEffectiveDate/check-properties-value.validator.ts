@@ -1,7 +1,7 @@
 import { UpdateEmployeeEffectiveDate } from '../../update-employee-effective-date.command';
 import { JoiCommandValidator } from '../../../../../common/commands/validation';
 
-import * as joi from '@hapi/joi';
+import joi from '@hapi/joi';
 
 export class CheckUpdateEffectiveDatePropertiesValue extends JoiCommandValidator<
   UpdateEmployeeEffectiveDate

@@ -1,4 +1,4 @@
-import * as moment from 'moment-timezone';
+import moment from 'moment-timezone';
 import { BaseCommandHandler } from '../../../../common/commands';
 import { UpdateEmployee } from '../update-employee.command';
 import { CommandHandler } from '@nestjs/cqrs';
@@ -49,7 +49,7 @@ export class EmployeeUpdater extends BaseCommandHandler<UpdateEmployee, void> {
     employee.personalEmail = personalEmail;
     employee.birthdate = moment(birthdate)
       .utc()
-      .format();
+      .format() as any;
     employee.address = address;
     employee.phoneNumber = phoneNumber;
     employee.tags = tags;
@@ -60,7 +60,7 @@ export class EmployeeUpdater extends BaseCommandHandler<UpdateEmployee, void> {
     employee.salaryType = SalaryType[salaryTypeKey];
     employee.effectiveDate = moment(effectiveDate)
       .utc()
-      .format();
+      .format() as any;
 
     await this.employeeRepository.save(employee);
   }

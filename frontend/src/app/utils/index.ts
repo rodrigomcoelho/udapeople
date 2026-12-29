@@ -18,8 +18,10 @@ export function omit<T extends object, K extends keyof T>(
 }
 
 export const confirmDialog = Swal.mixin({
-  confirmButtonClass: `${style.button} ${style.primary}`,
-  cancelButtonClass: `${style.button} ${style.primary} ${style.hollow}`,
+  customClass: {
+    confirmButton: `${style.button} ${style.primary}`,
+    cancelButton: `${style.button} ${style.primary} ${style.hollow}`,
+  },
   buttonsStyling: false,
 });
 

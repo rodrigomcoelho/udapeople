@@ -10,6 +10,16 @@
     state: latest
     update_cache: yes
 
+- name: "Install n"
+  become: true
+  npm:
+    name: n
+    global: yes
+
+- name: "Install NodeJs 24"
+  become: true
+  shell: n 24
+
 - name: "Install pm2"
   become: true
   npm:

@@ -20,6 +20,6 @@ export class SyncEventDispatcher implements IEventDispatcher {
   }
 
   register(handlers: EventHandlerMetatype[]) {
-    this.eventBus.register(handlers);
+    this.eventBus.register(handlers as any);
   }
 }

@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import ReactTable, { Column, SortingRule } from 'react-table';
 
 import appstyle from '../../style.local.css';
-import style from './react-table.css';
 import '../../style.local.css';
 import './react-table.css';
 
@@ -40,7 +39,7 @@ export class Table extends Component<Table.Props, Table.State> {
 
   tableClasses() {
     return classNames({
-      [style.ReactTable]: true,
+      ReactTable: true,
       'table-large': true,
       '-highlight': true,
       '-striped': true,
@@ -57,7 +56,7 @@ export class Table extends Component<Table.Props, Table.State> {
   handleInputChange(event: React.ChangeEvent<HTMLInputElement>) {
     event.preventDefault();
     if (this.state.typingTimeout) {
-      clearTimeout(this.state.typingTimeout as NodeJS.Timer);
+      clearTimeout(this.state.typingTimeout as any);
     }
     this.setState({
       searchText: event.target.value,

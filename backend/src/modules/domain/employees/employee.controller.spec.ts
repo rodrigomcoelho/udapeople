@@ -55,7 +55,7 @@ describe('Employee Controller', () => {
       await employeeController.createEmployee(request);
 
       // Assert
-      expect(fakeCommandDispatcher.execute).toBeCalledWith(request);
+      expect(fakeCommandDispatcher.execute).toHaveBeenCalledWith(request);
     });
   });
 
@@ -239,7 +239,7 @@ describe('Employee Controller', () => {
       await employeeController.deactivateEmployee(employee.employeeId, employee.isActive);
 
       // Assert
-      expect(fakeCommandDispatcher.execute).toBeCalledTimes(13);
+      expect(fakeCommandDispatcher.execute).toHaveBeenCalledTimes(13);
     });
   });
   describe('when a UPDATE request is sent to the controller', () => {
@@ -251,7 +251,7 @@ describe('Employee Controller', () => {
       await employeeController.activateEmployee(employee.employeeId, employee.isActive);
 
       // Assert
-      expect(fakeCommandDispatcher.execute).toBeCalledTimes(14);
+      expect(fakeCommandDispatcher.execute).toHaveBeenCalledTimes(14);
     });
   });
 });

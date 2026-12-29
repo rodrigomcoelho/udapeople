@@ -1,5 +1,4 @@
-import { ICommandHandler as handler } from '@nestjs/cqrs';
-
-export interface ICommandHandler<TCommand, TResult> extends handler<TCommand> {
+export interface ICommandHandler<TCommand, TResult> {
+  execute(command: TCommand): Promise<any>;
   handle(command: TCommand): Promise<TResult>;
 }

@@ -1,4 +1,4 @@
-import { createParamDecorator } from '@nestjs/common';
-export const Usr = createParamDecorator((_, req) => {
-  return req.user;
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+export const Usr = createParamDecorator((_, ctx: ExecutionContext) => {
+  return ctx.switchToHttp().getRequest().user;
 });

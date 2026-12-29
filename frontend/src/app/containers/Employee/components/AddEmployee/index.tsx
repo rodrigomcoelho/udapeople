@@ -116,7 +116,7 @@ class AddEmployee extends Component<AddEmployee.Props> {
     const answer = await confirmDialog.fire({
       title: text.DISCARD_CHANGES,
       text: text.CANCEL_CHANGES_QUESTION,
-      type: 'warning',
+      icon: 'warning',
       showCancelButton: true,
       cancelButtonText: text.NO,
       confirmButtonText: text.YES,
@@ -460,7 +460,7 @@ class AddEmployee extends Component<AddEmployee.Props> {
                       name='startDate'
                       id='startdate'
                       selected={this.state.startDate}
-                      onChange={this.handleStartDateChanged.bind(this)}
+                      onChange={this.handleStartDateChanged.bind(this) as any}
                     />
                   </div>
                 </div>
@@ -523,7 +523,7 @@ class AddEmployee extends Component<AddEmployee.Props> {
                       name='effectiveDate'
                       id='effectiveDate'
                       selected={this.state.effectiveDate}
-                      onChange={this.handleEffectiveDateChanged.bind(this)}
+                      onChange={this.handleEffectiveDateChanged.bind(this) as any}
                       required
                     />
                   </div>
@@ -598,7 +598,7 @@ class AddEmployee extends Component<AddEmployee.Props> {
                       name='birthdate'
                       id='birthdate'
                       selected={this.state.birthdate}
-                      onChange={this.handleBirthdateChanged.bind(this)}
+                      onChange={this.handleBirthdateChanged.bind(this) as any}
                     />
                   </div>
                 </div>

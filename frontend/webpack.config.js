@@ -5,14 +5,13 @@ require('dotenv').config();
 
 // variables
 var isProduction =
-  process.argv.indexOf('-p') >= 0 || process.env.NODE_ENV === 'production';
+  process.argv.indexOf('production') >= 0 || process.env.NODE_ENV === 'production';
 var sourcePath = path.join(__dirname, './src');
 var outPath = path.join(__dirname, './dist');
 
 // plugins
 var HtmlWebpackPlugin = require('html-webpack-plugin');
 var MiniCssExtractPlugin = require('mini-css-extract-plugin');
-var WebpackCleanupPlugin = require('webpack-cleanup-plugin');
 
 module.exports = {
   context: sourcePath,
@@ -21,7 +20,8 @@ module.exports = {
   },
   output: {
     path: outPath,
-    filename: 'bundle.js',
+    filename: '[name].bundle.js',
+    clean: true,
     chunkFilename: '[chunkhash].js',
     publicPath: process.env.FRONTEND_URL || '/',
   },
@@ -35,6 +35,7 @@ module.exports = {
       app: path.resolve(__dirname, 'src/app/'),
       assets: path.resolve(__dirname, 'src/assets/'),
     },
+    fallback: { fs: false, net: false },
   },
   module: {
     rules: [
@@ -61,6 +62,8 @@ module.exports = {
             options: {
               modules: {
                 localIdentName: '[local]__[hash:base64:5]',
+                namedExport: false,
+                exportLocalsConvention: 'as-is',
               },
             },
             // query: {
@@ -74,21 +77,20 @@ module.exports = {
           {
             loader: 'postcss-loader',
             options: {
-              ident: 'postcss',
-              plugins: [
-                require('postcss-import')({
-                  addDependencyTo: webpack,
-                }),
-                require('postcss-url')(),
-                require('postcss-preset-env')({
-                  /* use stage 2 features (defaults) */
-                  stage: 2,
-                }),
-                require('postcss-reporter')(),
-                require('postcss-browser-reporter')({
-                  disabled: isProduction,
-                }),
-              ],
+              postcssOptions: {
+                plugins: [
+                  require('postcss-import')(),
+                  require('postcss-url')(),
+                  require('postcss-preset-env')({
+                    /* use stage 2 features (defaults) */
+                    stage: 2,
+                  }),
+                  require('postcss-reporter')(),
+                  require('postcss-browser-reporter')({
+                    disabled: isProduction,
+                  }),
+                ],
+              },
             },
           },
         ],
@@ -100,7 +102,7 @@ module.exports = {
           isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
           {
             loader: 'css-loader',
-            query: {
+            options: {
               modules: false,
               sourceMap: !isProduction,
               importLoaders: 1,
@@ -115,26 +117,18 @@ module.exports = {
       },
       {
         test: /\.(a?png|svg)$/,
-        use: [
-          {
-            loader: 'url-loader',
-            options: {
-              limit: 20000,
-              name: 'images/[hash]-[name].[ext]',
-              useRelativePath: process.env.NODE_ENV !== 'local',
-            },
-          },
-        ],
+        type: 'asset',
+        parser: { dataUrlCondition: { maxSize: 20000 } },
+        generator: { filename: 'images/[hash]-[name][ext]' },
       },
       {
         test: /\.(jpe?g|gif|bmp|mp3|mp4|ogg|wav|eot|ttf|woff|woff2)$/,
-        use: 'file-loader',
+        type: 'asset/resource',
       },
     ],
   },
   optimization: {
     splitChunks: {
-      name: true,
       cacheGroups: {
         commons: {
           chunks: 'initial',
@@ -152,15 +146,13 @@ module.exports = {
   plugins: [
     new Dotenv(),
     new webpack.EnvironmentPlugin({
-      NODE_ENV: 'development', // use 'development' unless process.env.NODE_ENV is defined
+      NODE_ENV: isProduction ? 'production' : 'development', // unless process.env.NODE_ENV is defined
       DEBUG: false,
-      API_URL: process.env.API_URL,
+      API_URL: process.env.API_URL || '',
       WP_HELP_EMAIL: 'info@acklenavenue.com',
     }),
-    new WebpackCleanupPlugin(),
     new MiniCssExtractPlugin({
       filename: '[contenthash].css',
-      disable: !isProduction,
     }),
     new HtmlWebpackPlugin({
       inject: true,
@@ -173,21 +165,14 @@ module.exports = {
     }),
   ],
   devServer: {
-    contentBase: sourcePath,
+    static: sourcePath,
     hot: true,
-    inline: true,
     historyApiFallback: {
       disableDotRule: true,
     },
-    stats: 'minimal',
-    clientLogLevel: 'warning',
+    client: { logging: 'warn' },
   },
+  stats: 'minimal',
   // https://webpack.js.org/configuration/devtool/
   devtool: isProduction ? 'hidden-source-map' : 'inline-source-map',
-  node: {
-    // workaround for webpack-dev-server issue
-    // https://github.com/webpack/webpack-dev-server/issues/60#issuecomment-103411179
-    fs: 'empty',
-    net: 'empty',
-  },
 };

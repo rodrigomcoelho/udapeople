@@ -5,7 +5,7 @@ import { User } from './user.interface';
 
 @Injectable({ scope: Scope.REQUEST })
 export class CurrentUser {
-  constructor(@Inject(REQUEST) private readonly request: Request) {}
+  constructor(@Inject(REQUEST) private readonly request: Request & { user?: User }) {}
 
   getUser(): User {
     return this.request.user;

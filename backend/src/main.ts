@@ -5,9 +5,9 @@ import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './modules/app/app.module';
 import { AppLogger } from './modules/app/app.logger';
 import { ExpressAdapter } from '@nestjs/platform-express';
-import * as cors from 'cors';
+import cors from 'cors';
 import { TransformInterceptor } from './modules/common/interceptors/TransformInterceptor';
-import * as express from 'express';
+import express from 'express';
 import { ErrorFilter } from './modules/errors/error.filter';
 
 async function bootstrap() {
@@ -32,7 +32,7 @@ async function bootstrap() {
     .build();
   const document = SwaggerModule.createDocument(app, options);
   SwaggerModule.setup(`api/${apiVersionPrefix}`, app, document);
-  const config: ConfigService = app.get('ConfigService');
+  const config: ConfigService = app.get(ConfigService);
   const whitelist = config.CORS_WHITELIST;
   const corsOptions = {
     origin(origin, callback) {

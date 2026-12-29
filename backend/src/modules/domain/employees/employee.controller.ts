@@ -54,7 +54,7 @@ export class EmployeeController {
       employeeRequest.secondLastName,
     );
 
-    if (typeof employee !== 'undefined') {
+    if (employee) {
       throw new HttpException(
         {
           status: HttpStatus.BAD_REQUEST,

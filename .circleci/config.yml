@@ -50,7 +50,7 @@ commands:
 jobs:
   build-frontend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       - checkout
       
@@ -59,7 +59,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
 
       - restore_cache:
@@ -124,7 +124,7 @@ jobs:
                  
   build-backend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       - checkout
       
@@ -133,7 +133,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
 
       - restore_cache:
@@ -204,7 +204,7 @@ jobs:
 
   test-frontend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
 
     steps:
       # Checkout code from git
@@ -216,7 +216,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
 
       # Restore from cache
@@ -279,7 +279,7 @@ jobs:
                 
   test-backend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -289,7 +289,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
       # Restore from cache
       - restore_cache:
@@ -349,7 +349,7 @@ jobs:
             
   scan-frontend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -359,7 +359,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
       # Restore from cache
       - restore_cache:
@@ -419,7 +419,7 @@ jobs:
 
   scan-backend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -430,7 +430,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
 
       # Restore from cache
@@ -674,7 +674,7 @@ jobs:
   run-migrations:
     docker:
       # Docker image here that supports NodeJS
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     
     steps:
       # Checkout code from git
@@ -685,7 +685,7 @@ jobs:
           command: |
             # Your code here
             sudo apt-get -y update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
             sudo apt-get -y install curl
 
       # Restore from cache
@@ -772,7 +772,7 @@ jobs:
           name: Install dependencies
           command: |
             # your code here TODO node version should be consistent accross workflow
-            curl -sL https://rpm.nodesource.com/setup_14.x | bash -
+            curl -sL https://rpm.nodesource.com/setup_lts.x | bash -
             yum install -y nodejs
             yum install -y tar
             yum install -y curl

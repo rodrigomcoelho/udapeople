@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "module": "commonjs",
+    "strict": false,
+    "types": ["node", "jest"],
+    "rootDir": "./src",
     "declaration": true,
     "noImplicitAny": false,
     "removeComments": true,
@@ -8,10 +11,10 @@
     "allowSyntheticDefaultImports": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "target": "es6",
+    "target": "es2022",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./src"
+    "paths": { "modules/*": ["./src/modules/*"] }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "**/*.spec.ts"]

@@ -22,7 +22,7 @@ describe('BaseRepository', () => {
         count: jest.fn(),
 
         save: jest.fn().mockResolvedValue({ id: 'ProductId' }),
-        findOneOrFail: jest.fn().mockResolvedValue(new TestEntity()),
+        findOneByOrFail: jest.fn().mockResolvedValue(new TestEntity()),
       } as any),
   ) as any;
 
@@ -53,14 +53,14 @@ describe('BaseRepository', () => {
     it('should save de entity in db', async () => {
       await testRepo.save(testEntity);
 
-      expect(mockRepository.save).toBeCalled();
+      expect(mockRepository.save).toHaveBeenCalled();
     });
 
     it('should dispatch events from entity', async () => {
       testEntity.apply(new class implements DomainEvent {}());
       await testRepo.save(testEntity);
 
-      expect(mockEventDispatcher.publish).toBeCalled();
+      expect(mockEventDispatcher.publish).toHaveBeenCalled();
     });
   });
 
@@ -86,18 +86,18 @@ describe('BaseRepository', () => {
 
     it('should return entity when doing a first', async () => {
       const testE = await testRepo.first();
-      expect(mockRepository.findOne).toBeCalled();
+      expect(mockRepository.findOne).toHaveBeenCalled();
     });
 
     it('should call find when gettting query result', async () => {
       const testE = await testRepo.get();
-      expect(mockRepository.find).toBeCalled();
+      expect(mockRepository.find).toHaveBeenCalled();
     });
 
     it('should return pagination when paginating', async () => {
       const testE = await testRepo.paginate(1, 10);
-      expect(mockRepository.find).toBeCalled();
-      expect(mockRepository.count).toBeCalled();
+      expect(mockRepository.find).toHaveBeenCalled();
+      expect(mockRepository.count).toHaveBeenCalled();
     });
   });
 });
